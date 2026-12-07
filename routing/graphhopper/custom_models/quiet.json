@@ -1,0 +1,11 @@
+// Quiet streets for walking and cycling (docs/routing_city.md): added to foot.json or
+// bike.json. Busy road classes (motorway, trunk, primary, secondary) get a low priority, so
+// GraphHopper prefers quieter streets when the detour is short; tertiary roads a little
+// lower. A preference to find candidate routes only: the planner still picks the route by
+// its estimated exposure.
+{
+  "priority": [
+    { "if": "road_class == MOTORWAY || road_class == TRUNK || road_class == PRIMARY || road_class == SECONDARY", "multiply_by": "0.3" },
+    { "else_if": "road_class == TERTIARY", "multiply_by": "0.7" }
+  ]
+}

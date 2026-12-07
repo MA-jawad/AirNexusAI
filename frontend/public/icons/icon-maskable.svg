@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Maskable version: full-bleed background, artwork inside the central safe zone. -->
+  <rect width="512" height="512" fill="#0f766e"/>
+  <g transform="translate(76.8 90.8) scale(0.7)" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 200h196a52 52 0 1 0-52-52"/>
+    <path d="M104 272h252a52 52 0 1 1-52 52"/>
+    <path d="M104 344h128"/>
+  </g>
+</svg>

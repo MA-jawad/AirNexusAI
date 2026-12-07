@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Dark theme: the `dark` class on <html> (lib/theme.ts; follows the system until the
+   viewer picks one). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Chart colours by role, so light and dark swap in one place. Series: the validated
+   categorical palette (dataviz reference), in its fixed order; dark = the same hues
+   stepped for the dark surface. */
+:root {
+  color-scheme: light;
+  --chart-text: #52514e;
+  --chart-muted: #8a8984;
+  --chart-grid: #e7e6e2;
+  --chart-ref: #6b6a66;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --seq-0: #eef3fb;
+  --seq-1: #1f5fae;
+  --chart-surface: #ffffff;
+}
+:root.dark {
+  color-scheme: dark;
+  --chart-text: #c3c2b7;
+  --chart-muted: #8f8e86;
+  --chart-grid: #34332f;
+  --chart-ref: #a3a29a;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --seq-0: #22252b;
+  --seq-1: #5aa0f2;
+  --chart-surface: #171717;
+}
+
+/* MapLibre's bottom controls (attribution) sit above the time bar. */
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-bottom-right {
+  bottom: var(--bottom-inset, 0px);
+}

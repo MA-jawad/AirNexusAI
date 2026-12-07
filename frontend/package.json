@@ -1,0 +1,42 @@
+{
+  "name": "ap-air-quality-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "screenshot": "node scripts/screenshot.mjs",
+    "routes-check": "node scripts/routes-check.mjs",
+    "i18n-check": "node scripts/i18n-check.mjs",
+    "industries-check": "node scripts/industries-check.mjs",
+    "school-check": "node scripts/school-check.mjs",
+    "ux-check": "node scripts/ux-check.mjs",
+    "assistant-check": "node scripts/assistant-check.mjs",
+    "text-check": "node scripts/text-check.mjs",
+    "browsers": "PLAYWRIGHT_BROWSERS_PATH=../.cache/ms-playwright playwright install --only-shell chromium",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@deck.gl/core": "^9.4.0",
+    "@deck.gl/layers": "^9.4.0",
+    "@deck.gl/mapbox": "^9.4.0",
+    "maplibre-gl": "^6.13.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-map-gl": "^8.1.3",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "playwright": "^1.64.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  }
+}

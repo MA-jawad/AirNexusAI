@@ -1,0 +1,67 @@
+# GraphHopper 11.1 for the healthy routes (docs/routing.md). Run from the project root:
+#   scripts/router.sh            (first start imports the OSM file: a few minutes)
+# Based on GraphHopper's config-example.yml (11.1); paths are relative to the project root.
+graphhopper:
+  datareader.file: data/raw/osm/southern-zone-261009.osm.pbf
+  # graph-cache-v2 (17 Oct 2026): + foot_quiet and bike_quiet (docs/routing_city.md)
+  graph.location: data/processed/graphhopper/graph-cache-v2
+  custom_models.directory: routing/graphhopper/custom_models
+
+  # Built-in custom models, without the elevation parts (no elevation data imported).
+  profiles:
+    - name: car
+      custom_model_files: [car.json]
+    - name: bike
+      custom_model_files: [bike.json]
+    - name: foot
+      custom_model_files: [foot.json]
+    # Quiet streets: the same, with busy road classes avoided (custom_models/quiet.json).
+    - name: foot_quiet
+      custom_model_files: [foot.json, quiet.json]
+    - name: bike_quiet
+      custom_model_files: [bike.json, quiet.json]
+  # Speed mode (contraction hierarchies) for all three; alternative routes still work.
+  profiles_ch:
+    - profile: car
+    - profile: bike
+    - profile: foot
+    - profile: foot_quiet
+    - profile: bike_quiet
+  profiles_lm: []
+
+  graph.encoded_values: car_access, car_average_speed, road_access, bike_access, bike_priority, bike_average_speed, bike_road_access, foot_access, foot_priority, foot_average_speed, foot_road_access, road_class, road_environment, max_speed, mtb_rating, hike_rating, country
+  prepare.min_network_size: 200
+  prepare.subnetworks.threads: 4
+  prepare.ch.threads: 3
+  routing.snap_preventions_default: tunnel, bridge, ferry
+  routing.non_ch.max_waypoint_distance: 1000000
+  # Footways, paths and cycleways stay in: the bike and foot profiles need them.
+  import.osm.ignored_highways: construction
+  graph.dataaccess.default_type: RAM_STORE
+
+server:
+  application_connectors:
+    - type: http
+      port: 8020
+      bind_host: 127.0.0.1
+      max_request_header_size: 50k
+  request_log:
+    appenders: []
+  admin_connectors:
+    - type: http
+      port: 8021
+      bind_host: 127.0.0.1
+
+logging:
+  appenders:
+    - type: file
+      time_zone: UTC
+      current_log_filename: data/logs/graphhopper.log
+      log_format: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+      archive: true
+      archived_log_filename_pattern: data/logs/graphhopper-%d.log.gz
+      archived_file_count: 7
+      never_block: true
+    - type: console
+      time_zone: UTC
+      log_format: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
