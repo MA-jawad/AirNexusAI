@@ -5,9 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
-![React 19](https://img.shields.io/badge/web-React%2019%20%2B%20TypeScript-61DAFB?logo=react&logoColor=black)
-![PWA](https://img.shields.io/badge/mobile-PWA-5A0FC8?logo=pwa&logoColor=white)
-[![Issues](https://img.shields.io/badge/questions-GitHub%20Issues-181717?logo=github)](https://github.com/MA-jawad/AirNexusAI/issues)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![PWA: installable](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)
+[![GitHub issues](https://img.shields.io/github/issues/MA-jawad/AirNexusAI?logo=github)](https://github.com/MA-jawad/AirNexusAI/issues)
 
 ![Demo: home, live map, time bar, forecast, trip planner, chat, Telugu](docs/media/demo.gif)
 
