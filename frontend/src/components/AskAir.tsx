@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import type { ChatCard, ChatMessage, ChatReply } from "../api/types";
@@ -29,6 +29,56 @@ function load(): Turn[] {
 function catStyle(name: unknown) {
   const c = CATEGORIES.find((x) => x.name === name);
   return c ? { background: c.color, color: c.ink } : undefined;
+}
+
+// The model writes a little Markdown (**bold**, *italic*, `code`, lists, # headings): show it as
+// formatting, never as raw marks. Plain text in, React elements out (no HTML is parsed).
+type Block = { kind: "p" | "h"; text: string } | { kind: "ul" | "ol"; items: string[] };
+
+function blocks(text: string): Block[] {
+  const out: Block[] = [];
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    const item = /^(?:([-*•])|\d+[.)])\s+(.*)$/.exec(line);
+    if (item) {
+      const kind = item[1] ? "ul" : "ol";
+      const last = out.at(-1);
+      if (last && (last.kind === "ul" || last.kind === "ol") && last.kind === kind) last.items.push(item[2]);
+      else out.push({ kind, items: [item[2]] });
+      continue;
+    }
+    const h = /^#+\s*(.*)$/.exec(line);
+    out.push(h ? { kind: "h", text: h[1] } : { kind: "p", text: line });
+  }
+  return out;
+}
+
+function inline(s: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /\*\*(.+?)\*\*|\*(\S(?:[^*]*?\S)?)\*|`([^`]+)`/g;
+  let last = 0;
+  for (let m = re.exec(s); m; m = re.exec(s)) {
+    if (m.index > last) out.push(s.slice(last, m.index));
+    if (m[1] != null) out.push(<strong key={m.index}>{m[1]}</strong>);
+    else if (m[2] != null) out.push(<em key={m.index}>{m[2]}</em>);
+    else out.push(m[3]);
+    last = re.lastIndex;
+  }
+  if (last < s.length) out.push(s.slice(last));
+  return out;
+}
+
+function Formatted({ text }: { text: string }) {
+  return blocks(text).map((b, i) =>
+    "items" in b ? (
+      <b.kind key={i} className={`${b.kind === "ul" ? "list-disc" : "list-decimal"} space-y-0.5 pl-5`}>
+        {b.items.map((x, k) => <li key={k}>{inline(x)}</li>)}
+      </b.kind>
+    ) : (
+      <p key={i} className={b.kind === "h" ? "font-semibold" : undefined}>{inline(b.text)}</p>
+    ),
+  );
 }
 
 function MapLink({ to, onGo }: { to?: string; onGo: () => void }) {
@@ -223,7 +273,6 @@ export default function AskAir({ open, onClose }: { open: boolean; onClose: () =
       <header className="flex items-center gap-2 border-b border-neutral-200 px-4 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] dark:border-neutral-700">
         <ChatIcon />
         <h2 className="font-semibold">{t("chat.title")}</h2>
-        <span className="rounded bg-amber-100 px-1.5 text-[11px] font-semibold text-amber-900">{t("chat.beta")}</span>
         {turns.length > 0 && (
           <button type="button" onClick={() => setTurns([])} className="ml-auto min-h-9 px-2 text-xs font-semibold text-neutral-600 hover:underline dark:text-neutral-300">
             {t("chat.clear")}
@@ -253,9 +302,13 @@ export default function AskAir({ open, onClose }: { open: boolean; onClose: () =
             </p>
           ) : (
             <div key={i} className="max-w-[95%]" data-answer>
-              <p lang={m.error ? undefined : "en"} className={`whitespace-pre-line rounded-2xl rounded-bl-sm px-3 py-2 text-sm ${m.error ? "bg-amber-50 text-amber-900" : "bg-white shadow-sm dark:bg-neutral-800"}`}>
-                {m.content}
-              </p>
+              {m.error ? (
+                <p className="whitespace-pre-line rounded-2xl rounded-bl-sm bg-amber-50 px-3 py-2 text-sm text-amber-900">{m.content}</p>
+              ) : (
+                <div lang="en" className="space-y-1.5 rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm shadow-sm dark:bg-neutral-800">
+                  <Formatted text={m.content} />
+                </div>
+              )}
               {m.reply?.cards.map((c, k) => <Card key={k} card={c} onGo={() => window.matchMedia("(max-width: 767px)").matches && onClose()} />)}
               {m.reply && m.reply.sources.length > 0 && !m.reply.answer.includes("\nSource: ") && (
                 <p className="mt-1 text-[11px] text-neutral-500">{t("chat.sources")}: {m.reply.sources.join(", ")}</p>

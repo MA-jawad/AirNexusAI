@@ -612,7 +612,6 @@ export const STRINGS = {
   "assistant.off": { en: "The assistant is not available right now. Please try again later.", te: "అసిస్టెంట్ ప్రస్తుతం అందుబాటులో లేదు. దయచేసి తర్వాత ప్రయత్నించండి." },
   "chat.open": { en: "Ask AP Air", te: "AP గాలిని అడగండి", check: true },
   "chat.title": { en: "Ask AP Air", te: "AP గాలిని అడగండి", check: true },
-  "chat.beta": { en: "test", te: "పరీక్ష" },
   "chat.intro": { en: "Ask about air pollution: the air now or tomorrow in a place, a cleaner route, masks, purifiers, health tips, or what PM2.5 means. Answers use our data and sourced notes.", te: "గాలి కాలుష్యం గురించి అడగండి: ఒక ప్రాంతంలో ఇప్పటి లేదా రేపటి గాలి, శుభ్రమైన మార్గం, మాస్కులు, ఎయిర్ ప్యూరిఫైయర్లు, ఆరోగ్య సూచనలు, లేదా PM2.5 అంటే ఏమిటి. సమాధానాలు మా డేటా, మూలాలు ఉన్న గమనికల ఆధారంగా ఉంటాయి. ఈ అసిస్టెంట్ ప్రస్తుతం ఇంగ్లీష్‌లో మాత్రమే సమాధానం ఇస్తుంది: దయచేసి ఇంగ్లీష్‌లో అడగండి." },
   "chat.ex1": { en: "Is it safe to jog now in Vijayawada?", te: "Is it safe to jog now in Vijayawada?" },
   "chat.ex2": { en: "Cleanest route by two-wheeler from Guntur to Vijayawada?", te: "Cleanest route by two-wheeler from Guntur to Vijayawada?" },
